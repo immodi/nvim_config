@@ -20,16 +20,6 @@ local sections = {
 		},
 	},
 	{
-		"AI completion (neocodeium)",
-		{
-			{ "<Tab><Tab>", "i", "Accept whole suggestion" },
-			{ "<A-l>", "i", "Accept one line of the suggestion" },
-			{ "<A-w>", "i", "Accept one word of the suggestion" },
-			{ "<A-]> / <A-[>", "i", "Next / previous suggestion (also triggers one)" },
-			{ "<A-e>", "i", "Dismiss suggestion" },
-		},
-	},
-	{
 		"Completion menu (blink.cmp)",
 		{
 			{ "<CR>", "i", "Accept selected item" },
@@ -82,6 +72,20 @@ local sections = {
 			{ "gO", "n", "Document symbols" },
 			{ "gW", "n", "Workspace symbols" },
 			{ "<leader>th", "n", "Toggle inlay hints" },
+		},
+	},
+	{
+		"Java (jc.nvim, java buffers)",
+		{
+			{ "<leader>jn / <leader>jN", "n", "New class: one-line prompt / wizard" },
+			{ "<leader>jnc", "n", "Create class named under cursor" },
+			{ "<leader>jt", "n", "Jump to test class (or back)" },
+			{ "<leader>ji / <leader>jI", "n", "Organize imports: smart / no reorder" },
+			{ "<leader>jc / <leader>jcc", "n", "Generate constructor / no-arg constructor" },
+			{ "<leader>jts / <leader>jeq", "n", "Generate toString / equals+hashCode" },
+			{ "<leader>jA", "n", "Generate accessors (field picker)" },
+			{ "<leader>jre / <leader>jrm", "n v", "Extract variable / method" },
+			{ "<leader>jb / <leader>jB", "n", "Run Maven/Gradle / pick a task" },
 		},
 	},
 	{

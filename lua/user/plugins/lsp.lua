@@ -5,10 +5,56 @@ local servers = {
 			Lua = { completion = { callSnippet = "Replace" } },
 		},
 	},
+	jdtls = {
+		init_options = {
+			extendedClientCapabilities = {
+				executeClientCommandSupport = true,
+				advancedOrganizeImportsSupport = true,
+				advancedExtractRefactoringSupport = true,
+				advancedGenerateAccessorsSupport = true,
+				generateToStringPromptSupport = true,
+				hashCodeEqualsPromptSupport = true,
+			},
+		},
+		settings = {
+			java = {
+				completion = {
+					favoriteStaticMembers = {
+						"org.hamcrest.MatcherAssert.assertThat",
+						"org.hamcrest.Matchers.*",
+						"org.hamcrest.CoreMatchers.*",
+						"org.junit.jupiter.api.Assertions.*",
+						"java.util.Objects.requireNonNull",
+						"java.util.Objects.requireNonNullElse",
+						"org.mockito.Mockito.*",
+					},
+					filteredTypes = {
+						"com.sun.*",
+						"io.micrometer.shaded.*",
+						"java.awt.*",
+						"jdk.*",
+						"sun.*",
+					},
+				},
+				sources = {
+					organizeImports = {
+						starThreshold = 9999,
+						staticStarThreshold = 9999,
+					},
+				},
+				codeGeneration = {
+					toString = {
+						template = "${object.className}{${member.name()}=${member.value}, ${otherMembers}}",
+					},
+					useBlocks = true,
+				},
+			},
+		},
+	},
 }
 
 -- Extra (non-LSP) tools for mason to install
-local tools = { "stylua" }
+local tools = { "stylua", "google-java-format" }
 
 local function on_attach(event)
 	local function map(keys, func, desc, mode)
@@ -64,6 +110,16 @@ local function on_attach(event)
 		map("<leader>th", function()
 			vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled({ bufnr = event.buf }))
 		end, "Toggle inlay hints")
+	end
+
+	-- Java extras
+	if client.name == "jdtls" then
+		map("<leader>co", function()
+			vim.lsp.buf.code_action({
+				apply = true,
+				context = { only = { "source.organizeImports" }, diagnostics = {} },
+			})
+		end, "Organize imports")
 	end
 end
 

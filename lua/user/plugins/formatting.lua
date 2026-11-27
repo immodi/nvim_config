@@ -18,6 +18,11 @@ return {
 			lua = { "stylua" },
 			python = { "isort", "black", "ast_grep", stop_after_first = true },
 			javascript = { "prettierd", "prettier", stop_after_first = true },
+			java = { "google-java-format" },
+		},
+		formatters = {
+			-- AOSP style = 4-space indents, matching the rest of this config
+			["google-java-format"] = { args = { "--aosp", "-" }, timeout_ms = 5000 },
 		},
 	},
 }

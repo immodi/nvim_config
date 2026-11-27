@@ -15,7 +15,8 @@ vim.diagnostic.config({
 			return message
 		end,
 	},
-	signs = false,
+	-- Show a gutter sign for errors (virtual text still covers warnings too)
+	signs = { severity = { min = vim.diagnostic.severity.ERROR } },
 	underline = true,
 	update_in_insert = false,
 	severity_sort = true,

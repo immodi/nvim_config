@@ -17,6 +17,7 @@ return {
 				"svelte",
 				"kotlin",
 				"c_sharp",
+				"java",
 			},
 			highlight = { enable = true, additional_vim_regex_highlighting = false },
 			auto_install = false,
