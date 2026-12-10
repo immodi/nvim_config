@@ -5,6 +5,19 @@ local servers = {
 			Lua = { completion = { callSnippet = "Replace" } },
 		},
 	},
+	-- Python: type checking/completion plus ruff for fast lint diagnostics
+	basedpyright = {
+		settings = {
+			basedpyright = {
+				analysis = {
+					typeCheckingMode = "standard",
+					autoSearchPaths = true,
+					diagnosticMode = "openFilesOnly",
+				},
+			},
+		},
+	},
+	ruff = {},
 	jdtls = {
 		init_options = {
 			extendedClientCapabilities = {
