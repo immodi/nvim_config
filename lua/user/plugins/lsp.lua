@@ -64,10 +64,27 @@ local servers = {
 			},
 		},
 	},
+	-- PHP: general-purpose server (completion, diagnostics, refactoring)
+	intelephense = {
+		settings = {
+			intelephense = {
+				files = { maxSize = 5000000 },
+				telemetry = { enabled = false },
+			},
+		},
+	},
+	-- Laravel: framework-aware features (routes, views, config, Eloquent, ...).
+	-- Only starts inside a Laravel app, i.e. where an `artisan` file exists.
+	laravel_lsp = {
+		cmd = { "laravel-lsp" },
+		filetypes = { "php", "blade" },
+		root_markers = { "artisan" },
+		workspace_required = true,
+	},
 }
 
 -- Extra (non-LSP) tools for mason to install
-local tools = { "stylua", "google-java-format" }
+local tools = { "stylua", "google-java-format", "pint" }
 
 local function on_attach(event)
 	local function map(keys, func, desc, mode)
