@@ -64,6 +64,9 @@ local servers = {
 			},
 		},
 	},
+	-- SQL: keyword/function completion, diagnostics, and formatting.
+	-- Add database connections in ~/.config/sqls/config.yml for schema-aware completion.
+	sqls = {},
 	-- PHP: general-purpose server (completion, diagnostics, refactoring)
 	intelephense = {
 		settings = {
