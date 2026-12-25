@@ -64,9 +64,14 @@ local servers = {
 			},
 		},
 	},
-	-- SQL: keyword/function completion, diagnostics, and formatting.
+	-- SQL: keyword/function completion and diagnostics.
 	-- Add database connections in ~/.config/sqls/config.yml for schema-aware completion.
-	sqls = {},
+	-- Formatting is handled by conform (sql-formatter); sqls's own formatter is too basic.
+	sqls = {
+		on_attach = function(client)
+			client.server_capabilities.documentFormattingProvider = false
+		end,
+	},
 	-- PHP: general-purpose server (completion, diagnostics, refactoring)
 	intelephense = {
 		settings = {
@@ -87,7 +92,7 @@ local servers = {
 }
 
 -- Extra (non-LSP) tools for mason to install
-local tools = { "stylua", "google-java-format", "pint" }
+local tools = { "stylua", "google-java-format", "pint", "sql-formatter" }
 
 local function on_attach(event)
 	local function map(keys, func, desc, mode)

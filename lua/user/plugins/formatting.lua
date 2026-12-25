@@ -18,6 +18,7 @@ return {
 			lua = { "stylua" },
 			python = { "ruff_organize_imports", "ruff_format" },
 			php = { "pint" },
+			sql = { "sql_formatter" },
 			javascript = { "prettierd", "prettier", stop_after_first = true },
 			java = { "google-java-format" },
 		},
